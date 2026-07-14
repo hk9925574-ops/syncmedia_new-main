@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-theme-void: #0B0710;
+  --color-theme-ink: #1B1224;
+  --color-theme-ink2: #241831;
+  --color-theme-ember: #FF6A3D;
+  --color-theme-ember-dim: #B84D2B;
+  --color-theme-ember-deep: #2A140A;
+  --color-theme-violet: #A855F7;
+  --color-theme-champagne: #F2C879;
+  --color-theme-paper: #F5EFE8;
+  --color-theme-steel: #9C8F94;
+  --color-theme-fog: #1A0F14;
+  --color-theme-line: rgba(245,239,232,0.08);
+  --color-theme-line-strong: rgba(245,239,232,0.16);
+
+  --font-display: var(--font-bebas), sans-serif;
+  --font-body: var(--font-grotesk), sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+html,
+body,
+:root {
+  width: 100%;
+  margin: 0;
+  background: var(--color-theme-void);
+  color: var(--color-theme-paper);
+  font-family: var(--font-body);
+}
+
+canvas {
+  display: block;
+}
+
+/* Selection + scrollbar tuned to the palette instead of browser defaults */
+::selection {
+  background: var(--color-theme-ember);
+  color: var(--color-theme-void);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-theme-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-theme-ink2);
+  border-radius: 999px;
+  border: 2px solid var(--color-theme-void);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-theme-ember-dim);
+}
+
+/* Visible, on-brand keyboard focus ring everywhere — never suppressed */
+:focus-visible {
+  outline: 2px solid var(--color-theme-ember);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Respect reduced-motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Shared telemetry-label utility: small mono caps used for eyebrows,
+   scene indices, and data readouts throughout the UI layer. */
+.telemetry-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Corner-bracket frame, the site's signature motif — a HUD/viewfinder
+   crop mark used on cards, the hero frame, and modals. */
+.bracket-frame {
+  position: relative;
+}
+.bracket-frame::before,
+.bracket-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--color-theme-ember);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.bracket-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+.bracket-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
+}
