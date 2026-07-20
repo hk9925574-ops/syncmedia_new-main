@@ -51,16 +51,24 @@ const itemVariants: Variants = {
   },
 };
 
+import { submitContactForm } from "@/app/actions";
+
 export default function ContactForm() {
   const [status, setStatus] = useState<FormState>("idle");
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // No backend wired up yet — this just simulates a submit so the UI/UX
-    // can be reviewed. Swap this for a real fetch() call to an API route,
-    // Formspree, etc. once ready.
     setStatus("submitting");
-    setTimeout(() => setStatus("success"), 900);
+    
+    const formData = new FormData(e.currentTarget);
+    const result = await submitContactForm(formData);
+    
+    if (result.success) {
+      setStatus("success");
+    } else {
+      setStatus("idle");
+      alert("Failed to send message. Please try again.");
+    }
   };
 
   if (status === "success") {

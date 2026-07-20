@@ -15,6 +15,7 @@ export default function Navbar() {
   const links = [
     { label: "Services", href: "#services" },
     { label: "Work", href: "#work" },
+    { label: "Dashboard", href: "/dashboard" },
     { label: "Contact", href: "#contact" },
   ];
 
@@ -45,23 +46,36 @@ export default function Navbar() {
         </a>
 
         <div className="hidden items-center gap-9 md:flex">
-          {links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="telemetry-label relative text-theme-paper/70 transition-colors duration-300 hover:text-theme-ember"
-            >
-              {link.label}
-            </a>
-          ))}
+          {links.map((link) => {
+            if (link.href.startsWith("/")) {
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="telemetry-label relative text-theme-paper/70 transition-colors duration-300 hover:text-theme-ember cursor-pointer"
+                >
+                  {link.label}
+                </a>
+              );
+            }
+            return (
+              <button
+                key={link.label}
+                onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })}
+                className="telemetry-label relative text-theme-paper/70 transition-colors duration-300 hover:text-theme-ember cursor-pointer"
+              >
+                {link.label}
+              </button>
+            );
+          })}
         </div>
 
-        <a
-          href="#contact"
-          className="telemetry-label rounded-md border border-theme-ember/40 bg-theme-ember/10 px-5 py-3 text-theme-ember transition-all duration-300 hover:bg-theme-ember hover:text-theme-void hover:shadow-[0_0_24px_-4px_rgba(255,106,61,0.6)]"
+        <button
+          onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })}
+          className="telemetry-label rounded-md border border-theme-ember/40 bg-theme-ember/10 px-5 py-3 text-theme-ember transition-all duration-300 hover:bg-theme-ember hover:text-theme-void hover:shadow-[0_0_24px_-4px_rgba(255,106,61,0.6)] cursor-pointer"
         >
           Get Started
-        </a>
+        </button>
       </nav>
     </header>
   );
